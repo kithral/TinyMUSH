@@ -1851,7 +1851,7 @@ CF_Result add_helpfile(dbref player, char *confcmd, char *str, bool is_raw)
     cmdp->post_hook = NULL;
     cmdp->userperms = NULL;
     cmdp->callseq = CS_ONE_ARG;
-    cmdp->info.handler = do_help;
+	cmdp->info.handler = (void (*)(void))do_help;
     cmdp->extra = mushstate.helpfiles;
 
     if (is_raw)
@@ -2143,7 +2143,7 @@ CF_Result helper_cf_set(char *cp, char *ap, dbref player, CONF *tp)
             buff = XSTRDUP(ap, "buff");
         }
 
-        cf_interpreter = tp->interpreter;
+        cf_interpreter = (int (*)(int *, char *, long, dbref, char *)) tp->interpreter;
         i = cf_interpreter(tp->loc, ap, tp->extra, player, cp);
 
         if (!mushstate.initializing)
@@ -2364,7 +2364,7 @@ void cf_verify(void)
 
     for (tp = conftable; tp->pname; tp++)
     {
-        if (tp->interpreter == cf_dbref)
+        if ((void *)tp->interpreter == (void *)cf_dbref)
         {
             if (!(((tp->extra == NOTHING) && (*(tp->loc) == NOTHING)) || (Good_obj(*(tp->loc)) && !Going(*(tp->loc)))))
             {
@@ -2380,7 +2380,7 @@ void cf_verify(void)
         {
             for (tp = ctab; tp->pname; tp++)
             {
-                if (tp->interpreter == cf_dbref)
+                if ((void *)tp->interpreter == (void *)cf_dbref)
                 {
                     if (!(((tp->extra == NOTHING) && (*(tp->loc) == NOTHING)) || (Good_obj(*(tp->loc)) && !Going(*(tp->loc)))))
                     {
@@ -2411,26 +2411,26 @@ void helper_cf_display(dbref player, char *buff, char **bufc, CONF *tp)
         return;
     }
 
-    if ((tp->interpreter == cf_bool) || (tp->interpreter == cf_int) || (tp->interpreter == cf_int_factor) || (tp->interpreter == cf_const))
+    if (((void *)tp->interpreter == (void *)cf_bool) || ((void *)tp->interpreter == (void *)cf_int) || ((void *)tp->interpreter == (void *)cf_int_factor) || ((void *)tp->interpreter == (void *)cf_const))
     {
         SAFE_LTOS(buff, bufc, *(tp->loc), LBUF_SIZE);
         return;
     }
 
-    if (tp->interpreter == cf_string)
+    if ((void *)tp->interpreter == (void *)cf_string)
     {
         SAFE_LB_STR(*((char **)tp->loc), buff, bufc);
         return;
     }
 
-    if (tp->interpreter == cf_dbref)
+    if ((void *)tp->interpreter == (void *)cf_dbref)
     {
         SAFE_LB_CHR('#', buff, bufc);
         SAFE_LTOS(buff, bufc, *(tp->loc), LBUF_SIZE);
         return;
     }
 
-    if (tp->interpreter == cf_option)
+    if ((void *)tp->interpreter == (void *)cf_option)
     {
         opt = find_nametab_ent_flag(GOD, (NAMETAB *)tp->extra, *(tp->loc));
         SAFE_LB_STR((opt ? opt->name : "*UNKNOWN*"), buff, bufc);
@@ -2496,7 +2496,7 @@ void list_options(dbref player)
     notify(player, "------------------------- - ---------------------------------------------------");
     for (tp = conftable; tp->pname; tp++)
     {
-        if (((tp->interpreter == cf_const) || (tp->interpreter == cf_bool)) && (check_access(player, tp->rperms)))
+        if ((((void *)tp->interpreter == (void *)cf_const) || ((void *)tp->interpreter == (void *)cf_bool)) && (check_access(player, tp->rperms)))
         {
             raw_notify(player, "%-25s %c %s?", tp->pname, (*(tp->loc) ? 'Y' : 'N'), (tp->extra ? (char *)tp->extra : ""));
         }
@@ -2509,7 +2509,7 @@ void list_options(dbref player)
             draw_header = false;
             for (tp = ctab; tp->pname; tp++)
             {
-                if (((tp->interpreter == cf_const) || (tp->interpreter == cf_bool)) && (check_access(player, tp->rperms)))
+                if ((((void *)tp->interpreter == (void *)cf_const) || ((void *)tp->interpreter == (void *)cf_bool)) && (check_access(player, tp->rperms)))
                 {
                     if (!draw_header)
                     {

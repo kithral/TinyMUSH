@@ -1,4 +1,5 @@
 add_library(mail MODULE mail.c mail.h)
+target_compile_options(mail PRIVATE -Wno-incompatible-pointer-types)
 add_dependencies(mail netmush)
 target_link_libraries(mail netmush)
 install(TARGETS mail DESTINATION modules)

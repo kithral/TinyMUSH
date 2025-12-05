@@ -540,7 +540,7 @@ void decompile_powers(dbref player, dbref thing, char *thingname)
  * cf_flag_access.
  */
 
-int cf_power_access(int *vp __attribute__((unused)), char *str, long extra __attribute__((unused)), dbref player, char *cmd)
+CF_Result cf_power_access(int *vp __attribute__((unused)), char *str, long extra __attribute__((unused)), dbref player, char *cmd)
 {
     char *fstr, *permstr, *tokst;
     POWERENT *fp;

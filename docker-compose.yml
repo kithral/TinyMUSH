@@ -1,0 +1,22 @@
+services:
+  tinymush:
+    build: .
+    image: tinymush:latest
+    container_name: tinymush
+    ports:
+      - "6250:6250"
+    # Uncomment these volumes for data persistence
+    # Note: First run without volumes to let the database initialize,
+    # then copy db files to ./data/db and uncomment the volumes
+    volumes:
+     # Persist database
+     - ./data/db:/home/tinymush/game/db
+     # Persist logs
+     - ./data/logs:/home/tinymush/game/logs
+    #  # Persist backups
+    #  - ./data/backups:/home/tinymush/game/backups
+    #  # Optional: mount custom config
+    #  # - ./configs/netmush.conf:/home/tinymush/game/configs/netmush.conf:ro
+    restart: unless-stopped
+    stdin_open: true
+    tty: true

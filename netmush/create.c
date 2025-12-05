@@ -1054,7 +1054,7 @@ bool destroyable(dbref victim)
 
     for (tp = conftable; tp->pname; tp++)
     {
-        if (tp->interpreter == cf_dbref && victim == *((dbref *)(tp->loc)))
+        if ((void *)tp->interpreter == (void *)cf_dbref && victim == *((dbref *)(tp->loc)))
         {
             return false;
         }
@@ -1066,7 +1066,7 @@ bool destroyable(dbref victim)
         {
             for (tp = ctab; tp->pname; tp++)
             {
-                if (tp->interpreter == cf_dbref && victim == *((dbref *)(tp->loc)))
+                if ((void *)tp->interpreter == (void *)cf_dbref && victim == *((dbref *)(tp->loc)))
                 {
                     return false;
                 }

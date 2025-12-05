@@ -1,4 +1,5 @@
 add_library(comsys MODULE comsys.c)
+target_compile_options(comsys PRIVATE -Wno-incompatible-pointer-types)
 add_dependencies(comsys netmush)
 target_link_libraries(comsys netmush)
 install(TARGETS comsys DESTINATION modules)

@@ -770,7 +770,7 @@ typedef union
 typedef struct confparm
 {
     char *pname;          /*!< parm name */
-    int (*interpreter)(); /*!< routine to interp parameter */
+    CF_Result (*interpreter)(int *, char *, long, dbref, char *); /*!< routine to interp parameter */
     int flags;            /*!< control flags */
     int rperms;           /*!< read permission flags */
     int *loc;             /*!< where to store value */

@@ -87,7 +87,7 @@ void init_cmdtab(void)
 			cp->pre_hook = NULL;
 			cp->post_hook = NULL;
 			cp->userperms = NULL;
-			cp->info.handler = do_setattr;
+			cp->info.handler = (void (*)(void))do_setattr;
 
 			if (hashadd(cp->cmdname, (int *)cp, &mushstate.command_htab, 0))
 			{
@@ -620,11 +620,10 @@ void process_cmdent(CMDENT *cmdp, char *switchp, dbref player, dbref cause, bool
 	switch (cmdp->callseq & CS_NARG_MASK)
 	{
 	case CS_NO_ARGS: /*!< <cmd> (no args) */
-	{
-		handler_cs_no_args = cmdp->info.handler;
-		(*(handler_cs_no_args))(player, cause, key);
-	}
-	//(*(cmdp->info.handler))(player, cause, key);
+	{	
+		handler_cs_no_args = (void (*)(dbref, dbref, int))cmdp->info.handler;
+		(*(handler_cs_no_args))(player, cause, key);	
+	}	
 	break;
 
 	case CS_ONE_ARG: /*!< <cmd> <arg> */
@@ -634,8 +633,8 @@ void process_cmdent(CMDENT *cmdp, char *switchp, dbref player, dbref cause, bool
 		 */
 		if (cmdp->callseq & CS_UNPARSE)
 		{
-			handler_cs_one_args_unparse = cmdp->info.handler;
-			(*(handler_cs_one_args_unparse))(player, unp_command);
+			handler_cs_one_args_unparse = (void (*)(dbref, char *))cmdp->info.handler;
+			(*(handler_cs_one_args_unparse))(player, unp_command);	
 			break;
 		}
 		/**
@@ -658,8 +657,8 @@ void process_cmdent(CMDENT *cmdp, char *switchp, dbref player, dbref cause, bool
 		 */
 		if (cmdp->callseq & CS_CMDARG)
 		{
-			handler_cs_one_args_cmdargs = cmdp->info.handler;
-			(*(handler_cs_one_args_cmdargs))(player, cause, key, buf1, cargs, ncargs);
+			handler_cs_one_args_cmdargs = (void (*)(dbref, dbref, int, char *, char*[], int))cmdp->info.handler;
+			(*(handler_cs_one_args_cmdargs))(player, cause, key, buf1, cargs, ncargs);	
 		}
 		else
 		{
@@ -809,8 +808,8 @@ void process_cmdent(CMDENT *cmdp, char *switchp, dbref player, dbref cause, bool
 			}
 			else
 			{
-				handler_cs_one_args = cmdp->info.handler;
-				(*handler_cs_one_args)(player, cause, key, buf1);
+				handler_cs_one_args = (void (*)(dbref, dbref, int, char *))cmdp->info.handler;
+				(*handler_cs_one_args)(player, cause, key, buf1);	
 			}
 		}
 		/**
@@ -860,13 +859,13 @@ void process_cmdent(CMDENT *cmdp, char *switchp, dbref player, dbref cause, bool
 			 */
 			if (cmdp->callseq & CS_CMDARG)
 			{
-				handler_cs_two_args_cmdargs_argv = cmdp->info.handler;
-				(*handler_cs_two_args_cmdargs_argv)(player, cause, key, buf1, args, nargs, cargs, ncargs);
+				handler_cs_two_args_cmdargs_argv = (void (*)(dbref, dbref, int, char *, char*[], int, char*[], int))cmdp->info.handler;
+				(*handler_cs_two_args_cmdargs_argv)(player, cause, key, buf1, args, nargs, cargs, ncargs);	
 			}
 			else
 			{
-				handler_cs_two_args_argv = cmdp->info.handler;
-				(*handler_cs_two_args_argv)(player, cause, key, buf1, args, nargs);
+				handler_cs_two_args_argv = (void (*)(dbref, dbref, int, char *, char*[], int))cmdp->info.handler;
+				(*handler_cs_two_args_argv)(player, cause, key, buf1, args, nargs);	
 			}
 			/**
 			 * Free the argument buffers
@@ -904,13 +903,13 @@ void process_cmdent(CMDENT *cmdp, char *switchp, dbref player, dbref cause, bool
 			 */
 			if (cmdp->callseq & CS_CMDARG)
 			{
-				handler_cs_two_args_cmdargs = cmdp->info.handler;
-				(*handler_cs_two_args_cmdargs)(player, cause, key, buf1, buf2, cargs, ncargs);
+				handler_cs_two_args_cmdargs = (void (*)(dbref, dbref, int, char *, char *, char*[], int))cmdp->info.handler;
+				(*handler_cs_two_args_cmdargs)(player, cause, key, buf1, buf2, cargs, ncargs);	
 			}
 			else
 			{
-				handler_cs_two_args = cmdp->info.handler;
-				(*handler_cs_two_args)(player, cause, key, buf1, buf2);
+				handler_cs_two_args = (void (*)(dbref, dbref, int, char *, char *))cmdp->info.handler;
+				(*handler_cs_two_args)(player, cause, key, buf1, buf2);	
 			}
 			/**
 			 * Free the buffer, if needed
@@ -2234,7 +2233,7 @@ int cf_access(int *vp __attribute__((unused)), char *str, long extra, dbref play
 	if (cmdp != NULL)
 	{
 		if (set_switch)
-			return cf_ntab_access((int *)cmdp->switches, ap, extra, player, cmd);
+			return (int)cf_ntab_access((int *)cmdp->switches, ap, extra, player, cmd);
 		else
 			return cf_modify_bits(&(cmdp->perms), ap, extra, player, cmd);
 	}

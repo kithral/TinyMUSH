@@ -6,3 +6,6 @@ packages-microsoft-prod.deb
 #CMake
 /build
 /game
+
+#Docker
+data/

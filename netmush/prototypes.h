@@ -1127,7 +1127,7 @@ extern void power_set(dbref target, dbref player, char *power, int key);
 extern int has_power(dbref player, dbref it, char *powername);
 extern char *power_description(dbref player, dbref target);
 extern void decompile_powers(dbref player, dbref thing, char *thingname);
-extern int cf_power_access(int *vp, char *str, long extra, dbref player, char *cmd);
+extern CF_Result cf_power_access(int *vp, char *str, long extra, dbref player, char *cmd);
 
 /* predicates.c */
 extern dbref insert_first(dbref head, dbref thing);

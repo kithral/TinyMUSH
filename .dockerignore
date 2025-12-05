@@ -1,0 +1,25 @@
+# Git
+.git
+.github
+.gitignore
+.gitattributes
+
+# Build artifacts
+build
+game/netmush
+game/modules/*.so
+game/*.pid
+game/netmush*
+game/db/*.db
+game/logs/*
+game/backups/*
+
+# Documentation
+*.md
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
